@@ -1,22 +1,58 @@
-import { useOidcUser } from '../auth/useOidcUser';
-import { useAuthActions } from '../auth/useAuthActions';
-import { ReactElement } from 'react';
+import React from 'react';
+import { useMe } from '../hooks/useMe';
+import { userManager } from '../auth/oidc';
 
-export function Protected(): ReactElement {
-  const { isLoading, isAuthenticated, user, accessToken } = useOidcUser();
-  const { logout } = useAuthActions();
+export function Protected() {
+  const meQuery = useMe();
 
-  if (isLoading) return <div>Loading…</div>;
-  if (!isAuthenticated) return <div>Ikke innlogget</div>;
+  if (meQuery.isPending) return <div>Loading…</div>;
+
+  if (meQuery.isError) {
+    const msg = meQuery.error.message;
+    const code = msg.startsWith('HTTP ') ? Number(msg.slice(5)) : undefined;
+
+    return (
+      <div>
+        <p>API error: {msg}</p>
+        {code === 401 && (
+          <button onClick={() => userManager.signinRedirect()}>
+            Logg inn på nytt
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  const me = meQuery.data; // ✅ aldri undefined her
 
   return (
     <div>
-      <h1>Protected</h1>
-      <div>
-        Innlogget som: {user?.profile?.preferred_username ?? user?.profile?.sub}
-      </div>
-      <div>Har access token: {accessToken ? 'JA' : 'NEI'}</div>
-      <button onClick={logout}>Logg ut</button>
+      <h2>Me</h2>
+      <p>
+        <b>Authenticated:</b> {String(me.isAuthenticated)}
+      </p>
+      {me.preferredUsername && (
+        <p>
+          <b>User:</b> {me.preferredUsername}
+        </p>
+      )}
+      {me.email && (
+        <p>
+          <b>Email:</b> {me.email}
+        </p>
+      )}
+      {me.claims?.length ? (
+        <>
+          <h3>Claims</h3>
+          <ul>
+            {me.claims.map((c, idx) => (
+              <li key={idx}>
+                <code>{c.type}</code>: {c.value}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </div>
   );
 }

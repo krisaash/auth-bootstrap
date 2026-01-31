@@ -1,20 +1,23 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-
-namespace Auth.Api.Controllers;
+using System.Security.Claims;
 
 [ApiController]
-[Route("api/me")]
+[Route("api/[controller]")]
 public class MeController : ControllerBase
 {
-    [HttpGet]
     [Authorize]
+    [HttpGet]
     public IActionResult Get()
     {
+        var isAuthenticated = User?.Identity?.IsAuthenticated ?? false;
+
         return Ok(new
         {
-            name = User.Identity?.Name,
-            claims = User.Claims.Select(c => new { c.Type, c.Value })
+            isAuthenticated,
+            preferredUsername = User.FindFirst("preferred_username")?.Value,
+            email = User.FindFirst(ClaimTypes.Email)?.Value,
+            claims = User.Claims.Select(c => new { type = c.Type, value = c.Value })
         });
     }
 }
