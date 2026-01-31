@@ -1,0 +1,15 @@
+@api = http://localhost:8080
+@token = 
+
+### Health – skal være 200
+GET {{api}}/health
+Accept: text/plain
+
+### Me uten token – skal være 401
+GET {{api}}/api/me
+Accept: application/json
+
+### Me med token – skal være 200
+GET {{api}}/api/me
+Authorization: Bearer {{token}}
+Accept: application/json

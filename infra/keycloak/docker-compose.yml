@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: reminder-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0
+    container_name: reminder-keycloak
+    command: ["start-dev"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak_user
+      KC_DB_PASSWORD: keycloak_password
+
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+
+      # Praktisk i dev så redirect/issuer ikke blir rare
+      KC_HOSTNAME_STRICT: "false"
+      KC_HTTP_ENABLED: "true"
+    ports:
+      - "8080:8080"
+
+  api:
+    # Start med å kjøre API lokalt om du vil, men her er docker-ready oppsettet
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: reminder-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+    environment:
+      ASPNETCORE_URLS: http://+:8081
+      ConnectionStrings__Postgres: Host=postgres;Port=5432;Database=reminder;Username=reminder_user;Password=reminder_password
+      # Når du senere legger på auth:
+      # Auth__Authority: http://keycloak:8080/realms/dev
+      # Auth__Audience: reminder-api
+    ports:
+      - "8081:8081"
+
+volumes:
+  pgdata:

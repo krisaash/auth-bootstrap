@@ -1,0 +1,14 @@
+/Users/krisaash/dev/auth/api/bin/Debug/net9.0/api
+/Users/krisaash/dev/auth/api/bin/Debug/net9.0/api.deps.json
+/Users/krisaash/dev/auth/api/bin/Debug/net9.0/api.runtimeconfig.json
+/Users/krisaash/dev/auth/api/bin/Debug/net9.0/api.dll
+/Users/krisaash/dev/auth/api/bin/Debug/net9.0/api.pdb
+/Users/krisaash/dev/auth/api/obj/Debug/net9.0/api.GeneratedMSBuildEditorConfig.editorconfig
+/Users/krisaash/dev/auth/api/obj/Debug/net9.0/api.AssemblyInfoInputs.cache
+/Users/krisaash/dev/auth/api/obj/Debug/net9.0/api.AssemblyInfo.cs
+/Users/krisaash/dev/auth/api/obj/Debug/net9.0/api.csproj.CoreCompileInputs.cache
+/Users/krisaash/dev/auth/api/obj/Debug/net9.0/api.dll
+/Users/krisaash/dev/auth/api/obj/Debug/net9.0/refint/api.dll
+/Users/krisaash/dev/auth/api/obj/Debug/net9.0/api.pdb
+/Users/krisaash/dev/auth/api/obj/Debug/net9.0/api.genruntimeconfig.cache
+/Users/krisaash/dev/auth/api/obj/Debug/net9.0/ref/api.dll
