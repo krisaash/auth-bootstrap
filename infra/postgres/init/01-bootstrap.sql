@@ -1,4 +1,4 @@
--- Opprett brukere (roller)
+-- Opprett roller (kan kjøres i DO)
 DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'keycloak_user') THEN
@@ -10,6 +10,6 @@ BEGIN
   END IF;
 END $$;
 
--- Rettigheter på databaser
-GRANT ALL PRIVILEGES ON DATABASE keycloak TO keycloak_user;
-GRANT ALL PRIVILEGES ON DATABASE reminder TO reminder_user;
+-- DB-nivå rettigheter
+GRANT CONNECT, TEMPORARY ON DATABASE keycloak TO keycloak_user;
+GRANT CONNECT, TEMPORARY ON DATABASE reminder TO reminder_user;

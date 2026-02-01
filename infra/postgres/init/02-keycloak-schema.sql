@@ -1,2 +1,0 @@
--- Denne filen kjøres mot default DB (postgres), så vi må koble oss til keycloak via psql i en .sh
--- Derfor lar vi denne være tom med vilje.

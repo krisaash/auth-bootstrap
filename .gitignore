@@ -1,0 +1,58 @@
+# ======================
+# Node / React
+# ======================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ======================
+# .NET
+# ======================
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.log
+
+# ======================
+# Rider / IntelliJ
+# ======================
+.idea/
+*.iml
+
+# ======================
+# VS Code
+# ======================
+.vscode/
+
+# ======================
+# OS
+# ======================
+.DS_Store
+Thumbs.db
+
+# ======================
+# Environment / secrets
+# ======================
+.env
+.env.*
+!.env.example
+
+# ======================
+# HTTP client files (tokens must NOT be committed)
+# ======================
+*.http
+*.rest
+
+# ======================
+# Docker
+# ======================
+docker-data/
+
+.idea/
+**/bin/
+**/obj/
+
